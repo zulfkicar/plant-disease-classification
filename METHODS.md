@@ -26,7 +26,7 @@ This updates [analysis.ipynb](full/analysis.ipynb). To check both checkpoints ag
 
 ### Train from scratch
 
-I used a Tesla T4 with PyTorch, torchvision, OpenCV, scikit-learn, NumPy and requests. Run these scripts in order as cells in one GPU notebook so they share variables:
+We used a Tesla T4 with PyTorch, torchvision, OpenCV, scikit-learn, NumPy and requests. Run these scripts in order as cells in one GPU notebook so they share variables:
 
 1. `fetch.py`, `prepare.py` — download the images and group them by leaf ID and image hash.
 2. `train.py` — train for eight epochs and keep the checkpoint with the highest validation macro recall.

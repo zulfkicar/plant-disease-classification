@@ -2,9 +2,12 @@
 # %% markdown
 r"""
 # Crop disease classification
-*Computer Vision*
 
-I trained two CNNs to identify the crop and its condition from a leaf photo. ResNet18 got 99.13% right on PlantVillage. On 37,905 potato photos from Mbeya, it identified the crop just 14 times. I wanted to see how much of the error came from choosing the wrong crop.
+**Group Project · AI-319 Computer Vision**
+
+**Members:** Muhammad Zulfiqar Ali, Hamza Hasan Ellahie, Muhammad Musa
+
+We trained two CNNs to identify the crop and its condition from a leaf photo. ResNet18 got 99.13% right on PlantVillage. On 37,905 potato photos from Mbeya, it identified the crop just 14 times. We wanted to see how much of the error came from choosing the wrong crop.
 
 This notebook reads saved predictions. Jump to [illustrated decisions](#Examples-of-hits-and-misses) for both models’ probabilities. The training code is at the end.
 """
@@ -65,9 +68,9 @@ for p in [out/"groups.npz",out/"results.npz",out/"history.json",out/"meta.json",
 r"""
 ## Train, validation and test sets
 
-I resized the color images to 128 × 128 RGB. I kept photos together if they shared a leaf ID or had identical resized pixels, including indirect matches. Within each class I shuffled these groups and split them about 80/10/10.
+We resized the color images to 128 × 128 RGB. We kept photos together if they shared a leaf ID or had identical resized pixels, including indirect matches. Within each class we shuffled these groups and split them about 80/10/10.
 
-For 13,194 photos I had to use the filename stem as a leaf ID. Different stems may show the same leaf, and one stem can cover different leaves.
+For 13,194 photos we had to use the filename stem as a leaf ID. Different stems may show the same leaf, and one stem can cover different leaves.
 """
 # %% code
 def verify_partition(values):
@@ -125,9 +128,9 @@ r"""
 | Classifier | Global average pooling, 20% dropout, 192 → 38 | New 512 → 38 layer |
 | Initial learning rate | 0.002 | 0.0003 |
 
-I trained all layers with AdamW, mixed precision, batches of up to 256 and a cosine learning rate schedule. I used random flips and RGB gains from 0.85 to 1.15 during training only. Both networks use ImageNet normalization.
+We trained all layers with AdamW, mixed precision, batches of up to 256 and a cosine learning rate schedule. We used random flips and RGB gains from 0.85 to 1.15 during training only. Both networks use ImageNet normalization.
 
-For logits $z$ and label $y$, the loss is $\log\sum_{j=1}^{38}\exp z_j-z_y$. I kept the first epoch with the highest mean validation recall across classes. With one run per network, I can’t separate the effects of pretraining, architecture and learning rate.
+For logits $z$ and label $y$, the loss is $\log\sum_{j=1}^{38}\exp z_j-z_y$. We kept the first epoch with the highest mean validation recall across classes. With one run per network, we can’t separate the effects of pretraining, architecture and learning rate.
 """
 # %% code
 traces, best = {}, {}
@@ -179,10 +182,10 @@ r"""
 ## Test data
 
 * **PlantVillage** supplies the held-out groups.
-* **PlantDoc** combines both published splits. Some web photos have only a crop name, which I mapped to healthy. I also scored a smaller set with clearer labels. These rows count in both reports.
-* **Mbeya** contains potato photos from Tanzania. I previously inspected 32 in the potato study. I used none to train or select these CNNs.
+* **PlantDoc** combines both published splits. Some web photos have only a crop name, which we mapped to healthy. We also scored a smaller set with clearer labels. These rows count in both reports.
+* **Mbeya** contains potato photos from Tanzania. We previously inspected 32 in the potato study. We used none to train or select these CNNs.
 
-I checked the resized images for exact duplicates and screened original files for conflicting labels. Similar photos and repeated plants can still remain. Both models choose among all 38 labels unless I explicitly supply the crop.
+We checked the resized images for exact duplicates and screened original files for conflicting labels. Similar photos and repeated plants can still remain. Both models choose among all 38 labels unless we explicitly supply the crop.
 """
 # %% code
 y = data["truth"].astype(int)
@@ -221,7 +224,7 @@ if (out/"dropped.json").exists():
 r"""
 ### PlantDoc labels
 
-The table matches folder names to model labels. “Clear” means the label was easier to match. I did not independently verify diagnoses.
+The table matches folder names to model labels. “Clear” means the label was easier to match. We did not independently verify diagnoses.
 """
 # %% code
 tree = ast.parse(Path("eval_field.py").read_text(encoding="utf-8"))
@@ -236,7 +239,7 @@ for raw,k in sorted(mapping["docmap"].items(),key=lambda p:p[1]):
 r"""
 ## Sample images
 
-I saved up to eight inputs per class and source in file order. Each panel shows the first available example for each label. The numbers are class IDs.
+We saved up to eight inputs per class and source in file order. Each panel shows the first available example for each label. The numbers are class IDs.
 """
 # %% code
 def short(k,width=24):
@@ -294,7 +297,7 @@ draw(fig)
 r"""
 ## Predictions
 
-I subtract the largest logit before taking the softmax to avoid overflow.
+We subtract the largest logit before taking the softmax to avoid overflow.
 
 $$p_j=\frac{\exp(z_j-\max z)}{\sum_{\ell=1}^{38}\exp(z_\ell-\max z)}$$
 
@@ -370,7 +373,7 @@ display(Markdown(f"**How much does the crosswalk matter?** The clear subset reta
 r"""
 ### Was the crop wrong?
 
-I split the mistakes into wrong crops and wrong conditions on the right crop. Neither model gets the crop name as input. The PlantDoc subsets differ in class mix as well as label clarity.
+We split the mistakes into wrong crops and wrong conditions on the right crop. Neither model gets the crop name as input. The PlantDoc subsets differ in class mix as well as label clarity.
 """
 # %% code
 crop = np.array([s.split("___")[0] for s in classes])
@@ -419,7 +422,7 @@ for s,mask in sets.items():
 r"""
 ## Confusion matrices
 
-Rows are reference labels and columns are predictions. Each row sums to one. White squares mark correct answers. Below each plot I list the most common mistakes by count.
+Rows are reference labels and columns are predictions. Each row sums to one. White squares mark correct answers. Below each plot we list the most common mistakes by count.
 """
 # %% code
 for s in sources:
@@ -450,7 +453,7 @@ for s in sources:
 r"""
 ### Examples of hits and misses
 
-I picked examples after scoring to show disagreements and confident errors. The title gives the row and reference label. S is Scratch and R is ResNet18. Each caption gives the prediction and its probability.
+We picked examples after scoring to show disagreements and confident errors. The title gives the row and reference label. S is Scratch and R is ResNet18. Each caption gives the prediction and its probability.
 """
 # %% code
 def decision_sheet(s):
@@ -521,9 +524,9 @@ for s,mask in sets.items():
 r"""
 ## Comparing the same photos
 
-If only ResNet18 gets $u$ photos right and only Scratch gets $v$ right, the accuracy difference is $(u-v)/n$. The exact two-sided McNemar test asks whether either model wins more often on disagreements. It assumes independent pairs and equally likely winners under the null. I treat the p-values as descriptive because the reports overlap and I didn’t adjust for multiple tests.
+If only ResNet18 gets $u$ photos right and only Scratch gets $v$ right, the accuracy difference is $(u-v)/n$. The exact two-sided McNemar test asks whether either model wins more often on disagreements. It assumes independent pairs and equally likely winners under the null. We treat the p-values as descriptive because the reports overlap and we didn’t adjust for multiple tests.
 
-I used Wilson 95% intervals for individual accuracies. For the difference, I resampled PlantVillage groups or external photo IDs, keeping both predictions together and weighting each photo equally.
+We used Wilson 95% intervals for individual accuracies. For the difference, we resampled PlantVillage groups or external photo IDs, keeping both predictions together and weighting each photo equally.
 """
 # %% code
 def wilson(hits,n):
@@ -590,7 +593,7 @@ draw(fig)
 r"""
 ### Missing leaf IDs
 
-I compared test photos with and without a matching leaf ID. Class mix and acquisition batches can differ, so this check can’t establish whether related images crossed the split.
+We compared test photos with and without a matching leaf ID. Class mix and acquisition batches can differ, so this check can’t establish whether related images crossed the split.
 """
 # %% code
 for use,name in [(fallback[test_index],"Fallback"),(~fallback[test_index],"Map matched")]:
@@ -602,9 +605,9 @@ for use,name in [(fallback[test_index],"Fallback"),(~fallback[test_index],"Map m
 r"""
 ## Confidence and errors
 
-I grouped predictions into ten-point confidence bins. Below the diagonal, the model is overconfident. Larger dots represent more photos. Expected calibration error averages the absolute gaps between accuracy and confidence, weighted by bin size. The signed average can hide opposing errors.
+We grouped predictions into ten-point confidence bins. Below the diagonal, the model is overconfident. Larger dots represent more photos. Expected calibration error averages the absolute gaps between accuracy and confidence, weighted by bin size. The signed average can hide opposing errors.
 
-Coverage is the share kept above a cutoff. Risk is the fraction wrong among those kept. I kept tied scores together. Risk is undefined if none remain.
+Coverage is the share kept above a cutoff. Risk is the fraction wrong among those kept. We kept tied scores together. Risk is undefined if none remain.
 """
 # %% code
 def reliability(c,hit):
@@ -655,7 +658,7 @@ display(Markdown(f"ResNet18’s mean confidence minus accuracy changes from **{1
 r"""
 ### Confidence cutoffs
 
-I used the same cutoffs on each collection. These examples show how many errors still get through and how many photos get rejected. I didn’t calibrate the probabilities or choose a cutoff for use on farms.
+We used the same cutoffs on each collection. These examples show how many errors still get through and how many photos get rejected. We didn’t calibrate the probabilities or choose a cutoff for use on farms.
 """
 # %% code
 print("Source           Model          t   Retained   Coverage   Errors    Risk")
@@ -670,7 +673,7 @@ for s,mask in sets.items():
 r"""
 ## Does the class mix explain the difference?
 
-I reweighted PlantVillage recall using each external collection’s class frequencies. All 38 predictions remain possible. Let $p_k,q_k$ be the original and external class frequencies and $r_k,s_k$ their recalls.
+We reweighted PlantVillage recall using each external collection’s class frequencies. All 38 predictions remain possible. Let $p_k,q_k$ be the original and external class frequencies and $r_k,s_k$ their recalls.
 
 $$A_\mathrm{external}-A_\mathrm{PV}=\underbrace{\sum_k(q_k-p_k)r_k}_{\text{class mix}}+\underbrace{\sum_{k:q_k>0}q_k(s_k-r_k)}_{\text{within-label change}}.$$
 
@@ -725,9 +728,9 @@ for s in sources:
     draw(fig)
 # %% markdown
 r"""
-## What if I tell the model it’s a potato?
+## What if we tell the model it’s a potato?
 
-After seeing the Mbeya errors, I compared only the three potato scores. This gives the models extra information without changing the weights. I also tried predicting the most common class every time. The original 38-class results still stand.
+After seeing the Mbeya errors, we compared only the three potato scores. This gives the models extra information without changing the weights. We also tried predicting the most common class every time. The original 38-class results still stand.
 """
 # %% code
 if (src=="Mbeya").any():
@@ -781,7 +784,7 @@ display(Markdown(f"**What changed outside the controlled collection?** The paire
                  f"**{driver}**. The reweighting calculation cannot distinguish label noise from changes in the images."))
 # %% markdown
 r"""
-I’d test on new farms with plant IDs, independently checked labels and some conditions outside the 38 classes. Both models have to pick a known label even when none fits.
+We’d test on new farms with plant IDs, independently checked labels and some conditions outside the 38 classes. Both models have to pick a known label even when none fits.
 
 ## Data and credits
 
@@ -789,7 +792,7 @@ I’d test on new farms with plant IDs, independently checked labels and some co
 * **PlantDoc** — Singh and colleagues, PlantDoc-Dataset, revision 5467f6012d78d1c446145d5f582da6096f852ae8.
 * **Mbeya** — Hudson Laizer, Neema Mduma, Dina Machuve, Tumaini Lyimo, Claire Babirye, Jenifa Swai and Adam Siwingwa, Irish Potato Imagery Dataset for Early Detection of Crop Diseases, DOI 10.5281/zenodo.8286529.
 
-The galleries show resized RGB inputs with labels outside the frame. I scored every included photo. See [methods and data links](../METHODS.md) for the files and commands.
+The galleries show resized RGB inputs with labels outside the frame. We scored every included photo. See [methods and data links](../METHODS.md) for the files and commands.
 
 ## [Preparing the images](prepare.py)
 
@@ -807,7 +810,7 @@ This script uses the training session’s definitions and saved weights.
 
 ## Conflicting labels
 
-After scoring, I checked files with matching size and CRC by SHA-256. I removed 9 PlantDoc and 86 Mbeya entries with conflicting labels. The counts in dropped.json come before this check. Re-encoded copies can escape it.
+After scoring, we checked files with matching size and CRC by SHA-256. We removed 9 PlantDoc and 86 Mbeya entries with conflicting labels. The counts in dropped.json come before this check. Re-encoded copies can escape it.
 
 {{duplicates.py}}
 

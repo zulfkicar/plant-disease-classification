@@ -4,6 +4,8 @@
 
 **Members:** Muhammad Zulfiqar Ali, Hamza Hasan Ellahie, Muhammad Musa
 
+A leaf photographed against a plain background looks different from one surrounded by soil, shadows and other leaves. We tested whether classifiers trained on isolated leaves could identify both the crop and its condition in field photos. When they failed, we checked whether they had mistaken the crop or the disease.
+
 ResNet-18 got both the crop and the condition right in **99.13%** of [PlantVillage](https://huggingface.co/datasets/mohanty/PlantVillage) test photos but only **0.04%** of potato field photos from Mbeya. It called just 14 of 37,905 field photos potato.
 
 ![Six potato field photos misclassified by both models. ResNet-18 called three squash and three strawberry.](mbeya-predictions.png)
