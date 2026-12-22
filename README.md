@@ -1,16 +1,18 @@
-# Can a leaf classifier work outside the lab?
+# Plant Disease Classification Across Laboratory and Field Images
 
 **Group Project · AI-319 Computer Vision**
 
 **Members:** Muhammad Zulfiqar Ali, Hamza Hasan Ellahie, Muhammad Musa
 
-A farmer already knows the plant in a photograph is a potato. A classifier trained on 14 crops has to work that out before it can distinguish early blight from late blight. If it confidently calls the leaf a strawberry, how much can we learn from its disease prediction?
+## Introduction
 
-We trained two neural networks on [PlantVillage](https://huggingface.co/datasets/mohanty/PlantVillage), where most photos show a single leaf against a plain background. We then tested the same networks on web photos and on potato plants photographed in fields in Mbeya, Tanzania. We wanted to separate two mistakes: **getting the crop wrong** and **recognizing the crop but getting the condition wrong**.
+Plant disease classification from photographs involves identifying both the crop species and the condition of its leaves. In the [PlantVillage](https://huggingface.co/datasets/mohanty/PlantVillage) dataset, most photographs show a single leaf against a plain background. Field photographs often contain overlapping leaves, soil and uneven lighting. Accuracy measured on PlantVillage alone therefore gives limited information about performance in the field.
+
+We trained two convolutional neural networks on 54,305 PlantVillage images covering 14 crops and 38 crop–condition combinations. We evaluated both networks on held-out PlantVillage images, web photographs from PlantDoc and potato field photographs from Mbeya, Tanzania. To determine where classification failed, we distinguished errors in crop identification from errors in disease classification when the crop was correctly identified.
 
 [Compare the two networks](full/analysis.ipynb) · [See the potato-only experiment](study.ipynb)
 
-## What went wrong in the field?
+## Field evaluation results
 
 ResNet-18 got both labels right in **99.13%** of PlantVillage test photos. On the 37,905 Mbeya photos it identified the crop as potato only 14 times. When we told it the crop by restricting the choices to the three potato labels, accuracy rose from **0.04% to 79.47%**. We tried that restriction after seeing the errors, using the same saved scores.
 
